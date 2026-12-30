@@ -1,11 +1,12 @@
 # Home Credit Default Risk: Why Models Disagree
 
-> **TL;DR** *(to be written when results are in)*
-> - I compared Logistic Regression, Random Forest and LightGBM on ~307k loan applications (~8% default rate).
-> - **[Winner]** won because **[reason]**.
-> - Business takeaway: **[threshold / approval-rate recommendation]**.
+🚧 **Work in progress.** The baseline comparison and the calibration analysis are done.
 
-🚧 **Work in progress.**
+> **Results so far**
+> - I compared Logistic Regression, Random Forest and LightGBM on 307,511 loan applications (8.07% default rate), so far using the application table only.
+> - LightGBM ranks applicants best (ROC-AUC 0.7585), with Logistic Regression close behind (0.7486).
+> - Random Forest's probabilities can't be taken at face value: in its riskiest group it predicted 22% defaults and 31% happened. Recalibrating cut its calibration error (ECE) from 0.017 to 0.001 ([notebook](notebooks/04_calibration.ipynb)).
+> - Next: the remaining hypotheses, the history tables and choosing an approval threshold.
 
 ## Problem
 Home Credit lends to people with little or no credit history. The task is to predict whether an applicant will default (`TARGET = 1`), using the application form plus their previous loans, bureau records, card balances and installment payments (7 related tables).
